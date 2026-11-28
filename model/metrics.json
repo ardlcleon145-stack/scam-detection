@@ -1,0 +1,199 @@
+{
+  "model_terpilih": "SVM",
+  "labels": [
+    "Normal",
+    "Penipuan",
+    "Promo"
+  ],
+  "n_train": 913,
+  "n_test": 229,
+  "tabel": [
+    {
+      "Model": "SVM",
+      "Accuracy": 0.9388646288209607,
+      "Precision (macro)": 0.9267039423236977,
+      "Recall (macro)": 0.926736929388147,
+      "F1 (macro)": 0.9266147033819324,
+      "Precision Penipuan": 0.9130434782608695,
+      "Recall Penipuan": 0.9402985074626866,
+      "F1 Penipuan": 0.9264705882352942,
+      "F1 CV (train)": 0.9503417513960247
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9344978165938864,
+      "Precision (macro)": 0.9200720111053271,
+      "Recall (macro)": 0.9217618050100375,
+      "F1 (macro)": 0.920893838037744,
+      "Precision Penipuan": 0.9117647058823529,
+      "Recall Penipuan": 0.9253731343283582,
+      "F1 Penipuan": 0.9185185185185185,
+      "F1 CV (train)": 0.9506936474389998
+    },
+    {
+      "Model": "Naive Bayes",
+      "Accuracy": 0.9082969432314411,
+      "Precision (macro)": 0.8873822256175198,
+      "Recall (macro)": 0.8940440342148904,
+      "F1 (macro)": 0.8904176952616636,
+      "Precision Penipuan": 0.8939393939393939,
+      "Recall Penipuan": 0.8805970149253731,
+      "F1 Penipuan": 0.8872180451127819,
+      "F1 CV (train)": 0.9434840343820081
+    }
+  ],
+  "confusion_matrix": {
+    "Naive Bayes": [
+      [
+        108,
+        2,
+        4
+      ],
+      [
+        2,
+        59,
+        6
+      ],
+      [
+        2,
+        5,
+        41
+      ]
+    ],
+    "Logistic Regression": [
+      [
+        110,
+        1,
+        3
+      ],
+      [
+        2,
+        62,
+        3
+      ],
+      [
+        1,
+        5,
+        42
+      ]
+    ],
+    "SVM": [
+      [
+        110,
+        1,
+        3
+      ],
+      [
+        2,
+        63,
+        2
+      ],
+      [
+        1,
+        5,
+        42
+      ]
+    ]
+  },
+  "classification_report": {
+    "Naive Bayes": {
+      "Normal": {
+        "precision": 0.9642857142857143,
+        "recall": 0.9473684210526315,
+        "f1-score": 0.9557522123893806,
+        "support": 114.0
+      },
+      "Penipuan": {
+        "precision": 0.8939393939393939,
+        "recall": 0.8805970149253731,
+        "f1-score": 0.8872180451127819,
+        "support": 67.0
+      },
+      "Promo": {
+        "precision": 0.803921568627451,
+        "recall": 0.8541666666666666,
+        "f1-score": 0.8282828282828283,
+        "support": 48.0
+      },
+      "accuracy": 0.9082969432314411,
+      "macro avg": {
+        "precision": 0.8873822256175198,
+        "recall": 0.8940440342148904,
+        "f1-score": 0.8904176952616636,
+        "support": 229.0
+      },
+      "weighted avg": {
+        "precision": 0.9100905943957576,
+        "recall": 0.9082969432314411,
+        "f1-score": 0.9089822576092643,
+        "support": 229.0
+      }
+    },
+    "Logistic Regression": {
+      "Normal": {
+        "precision": 0.9734513274336283,
+        "recall": 0.9649122807017544,
+        "f1-score": 0.9691629955947136,
+        "support": 114.0
+      },
+      "Penipuan": {
+        "precision": 0.9117647058823529,
+        "recall": 0.9253731343283582,
+        "f1-score": 0.9185185185185185,
+        "support": 67.0
+      },
+      "Promo": {
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1-score": 0.875,
+        "support": 48.0
+      },
+      "accuracy": 0.9344978165938864,
+      "macro avg": {
+        "precision": 0.9200720111053271,
+        "recall": 0.9217618050100375,
+        "f1-score": 0.920893838037744,
+        "support": 229.0
+      },
+      "weighted avg": {
+        "precision": 0.9347671904871234,
+        "recall": 0.9344978165938864,
+        "f1-score": 0.9346083940547515,
+        "support": 229.0
+      }
+    },
+    "SVM": {
+      "Normal": {
+        "precision": 0.9734513274336283,
+        "recall": 0.9649122807017544,
+        "f1-score": 0.9691629955947136,
+        "support": 114.0
+      },
+      "Penipuan": {
+        "precision": 0.9130434782608695,
+        "recall": 0.9402985074626866,
+        "f1-score": 0.9264705882352942,
+        "support": 67.0
+      },
+      "Promo": {
+        "precision": 0.8936170212765957,
+        "recall": 0.875,
+        "f1-score": 0.8842105263157894,
+        "support": 48.0
+      },
+      "accuracy": 0.9388646288209607,
+      "macro avg": {
+        "precision": 0.9267039423236977,
+        "recall": 0.926736929388147,
+        "f1-score": 0.9266147033819324,
+        "support": 229.0
+      },
+      "weighted avg": {
+        "precision": 0.9390435868654519,
+        "recall": 0.9388646288209607,
+        "f1-score": 0.9388655728066373,
+        "support": 229.0
+      }
+    }
+  }
+}

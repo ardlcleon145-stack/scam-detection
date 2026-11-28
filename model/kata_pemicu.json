@@ -1,0 +1,306 @@
+{
+  "lime_global": [
+    {
+      "kata": "<PHONE>",
+      "total_bobot": 5.5469,
+      "muncul_di_n_pesan": 23,
+      "rata2_bobot": 0.2412
+    },
+    {
+      "kata": "<URL>",
+      "total_bobot": 1.6234,
+      "muncul_di_n_pesan": 30,
+      "rata2_bobot": 0.0541
+    },
+    {
+      "kata": "no",
+      "total_bobot": 1.271,
+      "muncul_di_n_pesan": 16,
+      "rata2_bobot": 0.0794
+    },
+    {
+      "kata": "anda",
+      "total_bobot": 1.2131,
+      "muncul_di_n_pesan": 31,
+      "rata2_bobot": 0.0391
+    },
+    {
+      "kata": "hadiah",
+      "total_bobot": 1.1622,
+      "muncul_di_n_pesan": 24,
+      "rata2_bobot": 0.0484
+    },
+    {
+      "kata": "klik",
+      "total_bobot": 1.1337,
+      "muncul_di_n_pesan": 21,
+      "rata2_bobot": 0.054
+    },
+    {
+      "kata": "hubung",
+      "total_bobot": 1.0231,
+      "muncul_di_n_pesan": 13,
+      "rata2_bobot": 0.0787
+    },
+    {
+      "kata": "juta",
+      "total_bobot": 0.905,
+      "muncul_di_n_pesan": 10,
+      "rata2_bobot": 0.0905
+    },
+    {
+      "kata": "pin",
+      "total_bobot": 0.8741,
+      "muncul_di_n_pesan": 20,
+      "rata2_bobot": 0.0437
+    },
+    {
+      "kata": "kirim",
+      "total_bobot": 0.8109,
+      "muncul_di_n_pesan": 9,
+      "rata2_bobot": 0.0901
+    },
+    {
+      "kata": "rekening",
+      "total_bobot": 0.6913,
+      "muncul_di_n_pesan": 3,
+      "rata2_bobot": 0.2304
+    },
+    {
+      "kata": "rupiah juta",
+      "total_bobot": 0.657,
+      "muncul_di_n_pesan": 5,
+      "rata2_bobot": 0.1314
+    },
+    {
+      "kata": "uang",
+      "total_bobot": 0.6067,
+      "muncul_di_n_pesan": 7,
+      "rata2_bobot": 0.0867
+    },
+    {
+      "kata": "pulsa",
+      "total_bobot": 0.604,
+      "muncul_di_n_pesan": 6,
+      "rata2_bobot": 0.1007
+    },
+    {
+      "kata": "info",
+      "total_bobot": 0.4874,
+      "muncul_di_n_pesan": 17,
+      "rata2_bobot": 0.0287
+    },
+    {
+      "kata": "sms",
+      "total_bobot": 0.4158,
+      "muncul_di_n_pesan": 9,
+      "rata2_bobot": 0.0462
+    },
+    {
+      "kata": "menang",
+      "total_bobot": 0.3674,
+      "muncul_di_n_pesan": 11,
+      "rata2_bobot": 0.0334
+    },
+    {
+      "kata": "ribu",
+      "total_bobot": 0.3456,
+      "muncul_di_n_pesan": 3,
+      "rata2_bobot": 0.1152
+    },
+    {
+      "kata": "resmi",
+      "total_bobot": 0.3381,
+      "muncul_di_n_pesan": 11,
+      "rata2_bobot": 0.0307
+    },
+    {
+      "kata": "no anda",
+      "total_bobot": 0.3061,
+      "muncul_di_n_pesan": 3,
+      "rata2_bobot": 0.102
+    },
+    {
+      "kata": "hubung <PHONE>",
+      "total_bobot": 0.2828,
+      "muncul_di_n_pesan": 3,
+      "rata2_bobot": 0.0943
+    },
+    {
+      "kata": "kali",
+      "total_bobot": 0.2705,
+      "muncul_di_n_pesan": 4,
+      "rata2_bobot": 0.0676
+    },
+    {
+      "kata": "harga",
+      "total_bobot": 0.2644,
+      "muncul_di_n_pesan": 3,
+      "rata2_bobot": 0.0881
+    },
+    {
+      "kata": "transfer",
+      "total_bobot": 0.2281,
+      "muncul_di_n_pesan": 4,
+      "rata2_bobot": 0.057
+    },
+    {
+      "kata": "kredit",
+      "total_bobot": 0.2278,
+      "muncul_di_n_pesan": 3,
+      "rata2_bobot": 0.0759
+    },
+    {
+      "kata": "tolong",
+      "total_bobot": 0.2202,
+      "muncul_di_n_pesan": 3,
+      "rata2_bobot": 0.0734
+    },
+    {
+      "kata": "mobil",
+      "total_bobot": 0.2186,
+      "muncul_di_n_pesan": 7,
+      "rata2_bobot": 0.0312
+    },
+    {
+      "kata": "no pin",
+      "total_bobot": 0.1917,
+      "muncul_di_n_pesan": 3,
+      "rata2_bobot": 0.0639
+    },
+    {
+      "kata": "bayar",
+      "total_bobot": 0.1781,
+      "muncul_di_n_pesan": 3,
+      "rata2_bobot": 0.0594
+    },
+    {
+      "kata": "online",
+      "total_bobot": 0.1774,
+      "muncul_di_n_pesan": 2,
+      "rata2_bobot": 0.0887
+    }
+  ],
+  "koefisien_penipuan": [
+    {
+      "fitur": "<PHONE>",
+      "bobot": 3.1403
+    },
+    {
+      "fitur": "rekening",
+      "bobot": 1.5127
+    },
+    {
+      "fitur": "pin",
+      "bobot": 1.3731
+    },
+    {
+      "fitur": "juta",
+      "bobot": 1.3635
+    },
+    {
+      "fitur": "no",
+      "bobot": 1.2853
+    },
+    {
+      "fitur": "hadiah",
+      "bobot": 1.1768
+    },
+    {
+      "fitur": "kami",
+      "bobot": 1.0818
+    },
+    {
+      "fitur": "<URL>",
+      "bobot": 1.0379
+    },
+    {
+      "fitur": "hubung",
+      "bobot": 1.0084
+    },
+    {
+      "fitur": "anda",
+      "bobot": 0.9336
+    },
+    {
+      "fitur": "harga",
+      "bobot": 0.8612
+    },
+    {
+      "fitur": "layan",
+      "bobot": 0.7928
+    },
+    {
+      "fitur": "kirim",
+      "bobot": 0.7621
+    },
+    {
+      "fitur": "online",
+      "bobot": 0.7606
+    },
+    {
+      "fitur": "klik",
+      "bobot": 0.7579
+    },
+    {
+      "fitur": "sayang",
+      "bobot": 0.7534
+    },
+    {
+      "fitur": "uang",
+      "bobot": 0.7279
+    },
+    {
+      "fitur": "bayar",
+      "bobot": 0.7272
+    },
+    {
+      "fitur": "info",
+      "bobot": 0.7254
+    },
+    {
+      "fitur": "jamin",
+      "bobot": 0.7251
+    },
+    {
+      "fitur": "mobil",
+      "bobot": 0.7242
+    },
+    {
+      "fitur": "rupiah juta",
+      "bobot": 0.7079
+    },
+    {
+      "fitur": "pulsa",
+      "bobot": 0.7052
+    },
+    {
+      "fitur": "kali",
+      "bobot": 0.6906
+    },
+    {
+      "fitur": "tolong",
+      "bobot": 0.6891
+    },
+    {
+      "fitur": "transfer",
+      "bobot": 0.6657
+    },
+    {
+      "fitur": "bb",
+      "bobot": 0.6526
+    },
+    {
+      "fitur": "klik <URL>",
+      "bobot": 0.643
+    },
+    {
+      "fitur": "isiulang",
+      "bobot": 0.6346
+    },
+    {
+      "fitur": "kredit",
+      "bobot": 0.63
+    }
+  ]
+}

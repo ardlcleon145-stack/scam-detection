@@ -1,0 +1,12 @@
+# Versi scikit-learn HARUS sama dengan yang dipakai saat training (lihat model/model_info.json),
+# kalau beda, model.pkl bisa gagal dimuat. Sesuaikan baris ini dengan versi di Colab.
+scikit-learn==1.6.1
+streamlit>=1.40
+pandas>=2.2
+numpy>=1.26
+joblib>=1.4
+Sastrawi==1.0.1
+lime==0.2.0.1
+matplotlib>=3.8
+seaborn>=0.13
+wordcloud>=1.9

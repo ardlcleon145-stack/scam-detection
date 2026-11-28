@@ -1,0 +1,10 @@
+{
+  "model": "SVM",
+  "sklearn_version": "1.6.1",
+  "labels": [
+    "Normal",
+    "Penipuan",
+    "Promo"
+  ],
+  "tanggal": "2026-11-28T14:35:56"
+}
