@@ -91,10 +91,22 @@ st.markdown(
 
 # ----------------------------------------------------------------------------
 # Loader (di-cache supaya hanya dimuat sekali)
+#
+# Setiap cache diberi kunci "versi file" (waktu terakhir file diubah). Jika model.pkl,
+# file JSON, atau dataset diganti (mis. setelah upload model baru ke GitHub), versinya
+# berubah sehingga file otomatis dimuat ulang tanpa perlu Reboot app.
 # ----------------------------------------------------------------------------
-@st.cache_resource(show_spinner="Memuat model…")
-def load_model():
+def versi_file(path: Path) -> int:
+    return path.stat().st_mtime_ns if path.exists() else 0
+
+
+@st.cache_resource(show_spinner="Memuat model…", max_entries=1)
+def _load_model(versi: int):
     return joblib.load(MODEL_DIR / "model.pkl")
+
+
+def load_model():
+    return _load_model(versi_file(MODEL_DIR / "model.pkl"))
 
 
 @st.cache_resource
@@ -102,16 +114,23 @@ def load_explainer():
     return LimeTextExplainer(class_names=ORDER, split_expression=r"\s+", bow=True, random_state=42)
 
 
-@st.cache_data
-def load_json(nama: str):
+@st.cache_data(max_entries=10)
+def _load_json(nama: str, versi: int):
     path = MODEL_DIR / nama
     return json.loads(path.read_text()) if path.exists() else None
 
 
-@st.cache_data(show_spinner="Memproses dataset…")
-def load_data() -> pd.DataFrame:
+def load_json(nama: str):
+    return _load_json(nama, versi_file(MODEL_DIR / nama))
+
+
+def path_data() -> Path:
     # Pakai data hasil cleaning notebook v2 (data lama + baru) bila ada; jika tidak, dataset lama.
-    path = DATA_CLEAN if DATA_CLEAN.exists() else DATA_CSV
+    return DATA_CLEAN if DATA_CLEAN.exists() else DATA_CSV
+
+
+@st.cache_data(show_spinner="Memproses dataset…", max_entries=2)
+def _load_data(path: Path, versi: int) -> pd.DataFrame:
     df = pd.read_csv(path).rename(columns={"Teks": "teks"})
     df = df[df["teks"].astype(str).str.strip() != ""].drop_duplicates("teks").reset_index(drop=True)
     df["kategori"] = df["label"].map(LABEL_MAP)
@@ -120,14 +139,24 @@ def load_data() -> pd.DataFrame:
     return df
 
 
+def load_data() -> pd.DataFrame:
+    p = path_data()
+    return _load_data(p, versi_file(p))
+
+
 @st.cache_data(show_spinner=False)
-def prediksi_dan_jelaskan(teks: str, num_samples: int = 1000):
+def _prediksi_dan_jelaskan(teks: str, versi_model: int, num_samples: int = 1000):
     model = load_model()
     proba = model.predict_proba([teks])[0]
     exp = load_explainer().explain_instance(
         teks, model.predict_proba, labels=[PENIPUAN], num_features=12, num_samples=num_samples
     )
     return proba, exp.as_list(label=PENIPUAN)
+
+
+def prediksi_dan_jelaskan(teks: str):
+    # versi model ikut jadi kunci cache, supaya hasil lama tidak dipakai setelah model diganti
+    return _prediksi_dan_jelaskan(teks, versi_file(MODEL_DIR / "model.pkl"))
 
 
 def sorot_html(teks: str, kata_pemicu: list[tuple[str, float]]) -> str:
