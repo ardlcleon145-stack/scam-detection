@@ -67,6 +67,10 @@ Browser akan terbuka di `http://localhost:8501`.
 
 ## Catatan
 
-- Isi folder `model/` saat ini masih hasil **notebook versi 1**. Jalankan `training_v2.ipynb` agar model
-  memakai data baru dan hasil cleaning; angka di laporan perlu diperbarui setelahnya.
+- Isi folder `model/` adalah hasil **notebook versi 2** (data lama + 22 pesan baru, setelah cleaning;
+  scikit-learn 1.6.1): SVM terpilih, akurasi 94,4%, recall penipuan 90,1% pada 232 pesan uji.
+- Dashboard memuat ulang model secara otomatis setiap file di `model/` berubah, jadi setelah upload model
+  baru ke GitHub tidak perlu *Reboot app*.
+- Halaman **Cek Pesan** menampilkan prediksi ketiga model (`model_svm.pkl`, `model_lr.pkl`, `model_nb.pkl`)
+  untuk pesan yang sama.
 - Jangan mengarang pesan untuk `dataset_baru.csv`; setiap pesan harus punya sumber dan bukti.

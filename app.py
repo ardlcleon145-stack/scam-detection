@@ -159,6 +159,48 @@ def prediksi_dan_jelaskan(teks: str):
     return _prediksi_dan_jelaskan(teks, versi_file(MODEL_DIR / "model.pkl"))
 
 
+# Ketiga model hasil notebook v2, untuk perbandingan di halaman Cek Pesan
+FILE_MODEL = {"SVM": "model_svm.pkl", "Logistic Regression": "model_lr.pkl", "Naive Bayes": "model_nb.pkl"}
+
+
+@st.cache_resource(show_spinner="Memuat 3 model…", max_entries=3)
+def _load_model_file(nama_file: str, versi: int):
+    return joblib.load(MODEL_DIR / nama_file)
+
+
+def load_semua_model() -> dict:
+    return {nama: _load_model_file(f, versi_file(MODEL_DIR / f))
+            for nama, f in FILE_MODEL.items() if (MODEL_DIR / f).exists()}
+
+
+@st.cache_data(show_spinner=False)
+def _banding_3_model(teks: str, versi: tuple) -> pd.DataFrame:
+    baris = []
+    for nama, m in load_semua_model().items():
+        p = m.predict_proba([teks])[0]
+        baris.append({"Model": nama, "Prediksi": ORDER[int(np.argmax(p))], "Keyakinan": float(p.max()),
+                      **{f"P({k})": float(v) for k, v in zip(ORDER, p)}})
+    return pd.DataFrame(baris)
+
+
+def banding_3_model(teks: str) -> pd.DataFrame:
+    return _banding_3_model(teks, tuple(versi_file(MODEL_DIR / f) for f in FILE_MODEL.values()))
+
+
+def baca_sebelum_sesudah(js) -> pd.DataFrame | None:
+    """metrics.json menyimpan tabel 'sebelum vs sesudah data baru' sebagai JSON dengan kolom bertingkat."""
+    if not js:
+        return None
+    import ast
+    d = json.loads(js) if isinstance(js, str) else js
+    kolom = {ast.literal_eval(k): v for k, v in d.items()}
+    model = kolom.pop(("Model", ""))
+    df = pd.DataFrame({k: pd.Series(v) for k, v in kolom.items()})
+    df.index = [model[i] for i in df.index]
+    df.columns = pd.MultiIndex.from_tuples(df.columns)
+    return df
+
+
 def sorot_html(teks: str, kata_pemicu: list[tuple[str, float]]) -> str:
     bobot = dict(kata_pemicu)
     maks = max((abs(w) for w in bobot.values()), default=1) or 1
@@ -273,6 +315,24 @@ def halaman_cek_pesan():
         teks_bar = chart.mark_text(align="left", dx=4).encode(text=alt.Text("peluang:Q", format=".0%"),
                                                                 color=alt.value("gray"))
         st.altair_chart(chart + teks_bar, use_container_width=True)
+
+    banding = banding_3_model(teks)
+    if len(banding) > 1:
+        st.subheader("Perbandingan 3 model")
+        aktif = info["model"] if info else ""
+        tampil = banding.assign(Model=banding["Model"].map(lambda n: f"{n} ★" if n == aktif else n))
+        st.dataframe(
+            tampil.set_index("Model").style.format(
+                {"Keyakinan": "{:.0%}", **{f"P({k})": "{:.0%}" for k in ORDER}}
+            ).map(lambda v: f"color:{WARNA[v]};font-weight:bold" if v in WARNA else "", subset=["Prediksi"]),
+            use_container_width=True,
+        )
+        if banding["Prediksi"].nunique() == 1:
+            st.caption(f"Ketiga model sepakat: **{banding['Prediksi'].iloc[0]}**. "
+                       f"★ = model yang dipakai untuk hasil di atas dan kata pemicu.")
+        else:
+            st.caption("Ketiga model **tidak sepakat**: pesan ini termasuk kasus sulit, tetap berhati-hati. "
+                       "★ = model yang dipakai untuk hasil di atas dan kata pemicu.")
 
     st.subheader("Kata pemicu")
     st.markdown(
@@ -449,8 +509,10 @@ def halaman_performa_model():
         return
 
     best = m["model_terpilih"]
+    info_data = (f" Data latih & uji mencakup {m['n_data_baru']} pesan baru yang dikumpulkan sendiri."
+                 if m.get("n_data_baru") else "")
     st.caption(f"Dievaluasi pada {m['n_test']} pesan uji yang tidak pernah dilihat model saat training "
-               f"({m['n_train']} pesan latih).")
+               f"({m['n_train']} pesan latih).{info_data}")
 
     tabel = pd.DataFrame(m["tabel"]).set_index("Model")
     r = tabel.loc[best]
@@ -532,6 +594,31 @@ def halaman_performa_model():
         use_container_width=True,
     )
 
+    if m.get("cv"):
+        st.subheader("Hasil 5-fold cross-validation (data latih)")
+        cv = pd.DataFrame(m["cv"]).set_index("Model")
+        st.dataframe(cv.style.format("{:.3f}", subset=[c for c in cv.columns if c != "Waktu tuning (dtk)"])
+                     .format("{:.1f}", subset=[c for c in cv.columns if c == "Waktu tuning (dtk)"]),
+                     use_container_width=True)
+        st.caption("Nilai F1-macro tiap fold. Data latih dibagi 5; model dilatih di 4 bagian dan diuji di 1 bagian, "
+                   "bergantian 5 kali. Std kecil berarti performa model stabil.")
+
+    ss = baca_sebelum_sesudah(m.get("sebelum_sesudah"))
+    if ss is not None:
+        st.subheader("Pengaruh data baru")
+        st.dataframe(ss.style.format("{:.3f}"), use_container_width=True)
+        st.caption("Ketiga model dilatih ulang hanya dengan data lama, lalu diuji pada data uji yang sama. "
+                   "Selisihnya menunjukkan manfaat menambah pesan modus terbaru.")
+    if m.get("tabel_data_baru"):
+        tb = pd.DataFrame(m["tabel_data_baru"]).set_index("Model")
+        st.markdown("**Khusus data uji yang berasal dari dataset baru:**")
+        st.dataframe(tb[["Accuracy", "F1 (macro)", "Recall Penipuan"]].style.format("{:.3f}"),
+                     use_container_width=True)
+
+    if m.get("cleaning_log"):
+        with st.expander("Ringkasan cleaning data"):
+            st.dataframe(pd.DataFrame(m["cleaning_log"]), use_container_width=True, hide_index=True)
+
     with st.expander("Arti metrik"):
         st.markdown(
             """
@@ -544,10 +631,17 @@ def halaman_performa_model():
 - **Macro**: rata-rata ketiga kelas dengan bobot sama, sehingga kelas kecil tetap diperhitungkan.
 """
         )
-    st.info(
-        "**Keterbatasan:** dataset berasal dari sekitar 2015–2017, sehingga modus baru seperti file APK "
-        "kurir/undangan belum dikenali dengan baik. Model perlu dilatih ulang dengan contoh modus terbaru."
-    )
+    if m.get("n_data_baru"):
+        st.info(
+            f"**Keterbatasan:** sebagian besar data berasal dari dataset publik sekitar 2015–2017. "
+            f"Baru {m['n_data_baru']} pesan modus terbaru (APK, phishing, lowongan palsu, dll.) yang ditambahkan, "
+            "sehingga modus baru mulai dikenali tetapi belum stabil. Data baru perlu terus ditambah."
+        )
+    else:
+        st.info(
+            "**Keterbatasan:** dataset berasal dari sekitar 2015–2017, sehingga modus baru seperti file APK "
+            "kurir/undangan belum dikenali dengan baik. Model perlu dilatih ulang dengan contoh modus terbaru."
+        )
 
 
 # ----------------------------------------------------------------------------
