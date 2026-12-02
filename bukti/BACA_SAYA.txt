@@ -1,0 +1,2 @@
+Taruh screenshot bukti pesan baru di folder ini.
+Nama file harus sama dengan kolom "bukti" di data/dataset_baru.csv, mis. 1.png, 2.png, ... 22.png.

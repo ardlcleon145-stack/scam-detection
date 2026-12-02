@@ -28,6 +28,7 @@ from preprocessing import preprocess
 # ----------------------------------------------------------------------------
 BASE = Path(__file__).resolve().parent
 DATA_CSV = BASE / "data" / "dataset_sms_spam_v1.csv"
+DATA_CLEAN = BASE / "data" / "dataset_clean.csv"
 MODEL_DIR = BASE / "model"
 
 JUDUL = "Dashboard Deteksi Pesan Penipuan SMS/WhatsApp"
@@ -109,7 +110,9 @@ def load_json(nama: str):
 
 @st.cache_data(show_spinner="Memproses dataset…")
 def load_data() -> pd.DataFrame:
-    df = pd.read_csv(DATA_CSV).rename(columns={"Teks": "teks"})
+    # Pakai data hasil cleaning notebook v2 (data lama + baru) bila ada; jika tidak, dataset lama.
+    path = DATA_CLEAN if DATA_CLEAN.exists() else DATA_CSV
+    df = pd.read_csv(path).rename(columns={"Teks": "teks"})
     df = df[df["teks"].astype(str).str.strip() != ""].drop_duplicates("teks").reset_index(drop=True)
     df["kategori"] = df["label"].map(LABEL_MAP)
     df["teks_bersih"] = df["teks"].apply(preprocess)
