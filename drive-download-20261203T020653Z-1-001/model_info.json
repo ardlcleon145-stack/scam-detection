@@ -1,0 +1,15 @@
+{
+  "model": "SVM",
+  "sklearn_version": "1.6.1",
+  "labels": [
+    "Normal",
+    "Penipuan",
+    "Promo"
+  ],
+  "model_files": {
+    "Naive Bayes": "model_nb.pkl",
+    "Logistic Regression": "model_lr.pkl",
+    "SVM": "model_svm.pkl"
+  },
+  "tanggal": "2026-12-03T01:56:38"
+}
