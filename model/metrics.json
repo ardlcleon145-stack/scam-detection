@@ -5,315 +5,315 @@
     "Penipuan",
     "Promo"
   ],
-  "n_train": 927,
-  "n_test": 232,
-  "n_data_baru": 22,
-  "n_data_bersih": 1159,
+  "n_train": 992,
+  "n_test": 249,
+  "n_data_baru": 104,
+  "n_data_bersih": 1241,
   "tabel": [
     {
       "Model": "SVM",
-      "Accuracy": 0.9439655172413793,
-      "Precision (macro)": 0.9324051324051323,
-      "Recall (macro)": 0.9454424432534242,
-      "F1 (macro)": 0.937071214284027,
-      "Precision Penipuan": 0.9696969696969697,
-      "Recall Penipuan": 0.9014084507042254,
-      "F1 Penipuan": 0.9343065693430657,
-      "F1 CV rata-rata": 0.931,
-      "F1 CV std": 0.024
+      "Accuracy": 0.9598393574297188,
+      "Precision (macro)": 0.9510119510119509,
+      "Recall (macro)": 0.9603035853035853,
+      "F1 (macro)": 0.9553608451041314,
+      "Precision Penipuan": 0.961038961038961,
+      "Recall Penipuan": 0.961038961038961,
+      "F1 Penipuan": 0.961038961038961,
+      "F1 CV rata-rata": 0.936,
+      "F1 CV std": 0.026
     },
     {
       "Model": "Logistic Regression",
-      "Accuracy": 0.9396551724137931,
-      "Precision (macro)": 0.9294021294021294,
-      "Recall (macro)": 0.9424925907460495,
-      "F1 (macro)": 0.9340950238078366,
-      "Precision Penipuan": 0.9696969696969697,
-      "Recall Penipuan": 0.9014084507042254,
-      "F1 Penipuan": 0.9343065693430657,
-      "F1 CV rata-rata": 0.933,
-      "F1 CV std": 0.021
+      "Accuracy": 0.9558232931726908,
+      "Precision (macro)": 0.9460072595281307,
+      "Recall (macro)": 0.9596070596070595,
+      "F1 (macro)": 0.9520432924806959,
+      "Precision Penipuan": 0.9605263157894737,
+      "Recall Penipuan": 0.948051948051948,
+      "F1 Penipuan": 0.954248366013072,
+      "F1 CV rata-rata": 0.934,
+      "F1 CV std": 0.03
     },
     {
       "Model": "Naive Bayes",
-      "Accuracy": 0.9310344827586207,
-      "Precision (macro)": 0.9233892812840181,
-      "Recall (macro)": 0.9313579362111706,
-      "F1 (macro)": 0.9248703235458651,
-      "Precision Penipuan": 0.9682539682539683,
-      "Recall Penipuan": 0.8591549295774648,
-      "F1 Penipuan": 0.9104477611940298,
-      "F1 CV rata-rata": 0.924,
-      "F1 CV std": 0.018
+      "Accuracy": 0.9518072289156626,
+      "Precision (macro)": 0.9472047312956403,
+      "Recall (macro)": 0.9521756021756022,
+      "F1 (macro)": 0.9488991205134791,
+      "Precision Penipuan": 0.9722222222222222,
+      "Recall Penipuan": 0.9090909090909091,
+      "F1 Penipuan": 0.9395973154362416,
+      "F1 CV rata-rata": 0.917,
+      "F1 CV std": 0.016
     }
   ],
   "cv": [
     {
       "Model": "Naive Bayes",
-      "Fold 1": 0.917,
-      "Fold 2": 0.895,
-      "Fold 3": 0.946,
-      "Fold 4": 0.921,
-      "Fold 5": 0.941,
-      "F1 CV rata-rata": 0.924,
-      "F1 CV std": 0.018,
-      "Waktu tuning (dtk)": 1.2
+      "Fold 1": 0.926,
+      "Fold 2": 0.922,
+      "Fold 3": 0.886,
+      "Fold 4": 0.931,
+      "Fold 5": 0.919,
+      "F1 CV rata-rata": 0.917,
+      "F1 CV std": 0.016,
+      "Waktu tuning (dtk)": 6.3
     },
     {
       "Model": "Logistic Regression",
-      "Fold 1": 0.905,
-      "Fold 2": 0.914,
-      "Fold 3": 0.945,
-      "Fold 4": 0.96,
-      "Fold 5": 0.943,
-      "F1 CV rata-rata": 0.933,
-      "F1 CV std": 0.021,
-      "Waktu tuning (dtk)": 1.7
+      "Fold 1": 0.934,
+      "Fold 2": 0.946,
+      "Fold 3": 0.881,
+      "Fold 4": 0.974,
+      "Fold 5": 0.937,
+      "F1 CV rata-rata": 0.934,
+      "F1 CV std": 0.03,
+      "Waktu tuning (dtk)": 12.5
     },
     {
       "Model": "SVM",
-      "Fold 1": 0.893,
-      "Fold 2": 0.914,
-      "Fold 3": 0.945,
-      "Fold 4": 0.955,
+      "Fold 1": 0.923,
+      "Fold 2": 0.947,
+      "Fold 3": 0.893,
+      "Fold 4": 0.968,
       "Fold 5": 0.95,
-      "F1 CV rata-rata": 0.931,
-      "F1 CV std": 0.024,
-      "Waktu tuning (dtk)": 2.0
+      "F1 CV rata-rata": 0.936,
+      "F1 CV std": 0.026,
+      "Waktu tuning (dtk)": 16.9
     }
   ],
   "confusion_matrix": {
     "Naive Bayes": [
       [
-        108,
-        2,
+        116,
+        1,
         3
       ],
       [
         5,
-        61,
-        5
+        70,
+        2
       ],
       [
-        1,
         0,
-        47
+        1,
+        51
       ]
     ],
     "Logistic Regression": [
       [
-        107,
+        114,
         2,
         4
       ],
       [
-        3,
-        64,
-        4
+        2,
+        73,
+        2
       ],
       [
-        1,
         0,
-        47
+        1,
+        51
       ]
     ],
     "SVM": [
       [
-        108,
+        115,
         1,
         4
       ],
       [
-        3,
-        64,
-        4
+        2,
+        74,
+        1
       ],
       [
         0,
-        1,
-        47
+        2,
+        50
       ]
     ]
   },
   "classification_report": {
     "Naive Bayes": {
       "Normal": {
-        "precision": 0.9473684210526315,
-        "recall": 0.9557522123893806,
-        "f1-score": 0.9515418502202643,
-        "support": 113.0
+        "precision": 0.9586776859504132,
+        "recall": 0.9666666666666667,
+        "f1-score": 0.9626556016597511,
+        "support": 120.0
       },
       "Penipuan": {
-        "precision": 0.9682539682539683,
-        "recall": 0.8591549295774648,
-        "f1-score": 0.9104477611940298,
-        "support": 71.0
+        "precision": 0.9722222222222222,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9395973154362416,
+        "support": 77.0
       },
       "Promo": {
-        "precision": 0.8545454545454545,
-        "recall": 0.9791666666666666,
-        "f1-score": 0.912621359223301,
-        "support": 48.0
+        "precision": 0.9107142857142857,
+        "recall": 0.9807692307692307,
+        "f1-score": 0.9444444444444444,
+        "support": 52.0
       },
-      "accuracy": 0.9310344827586207,
+      "accuracy": 0.9518072289156626,
       "macro avg": {
-        "precision": 0.9233892812840181,
-        "recall": 0.9313579362111706,
-        "f1-score": 0.9248703235458651,
-        "support": 232.0
+        "precision": 0.9472047312956403,
+        "recall": 0.9521756021756022,
+        "f1-score": 0.9488991205134791,
+        "support": 249.0
       },
       "weighted avg": {
-        "precision": 0.9345553669963832,
-        "recall": 0.9310344827586207,
-        "f1-score": 0.9309131265620018,
-        "support": 232.0
+        "precision": 0.9528497039449944,
+        "recall": 0.9518072289156626,
+        "f1-score": 0.9517219943729793,
+        "support": 249.0
       }
     },
     "Logistic Regression": {
       "Normal": {
-        "precision": 0.963963963963964,
-        "recall": 0.9469026548672567,
-        "f1-score": 0.9553571428571429,
-        "support": 113.0
+        "precision": 0.9827586206896551,
+        "recall": 0.95,
+        "f1-score": 0.9661016949152542,
+        "support": 120.0
       },
       "Penipuan": {
-        "precision": 0.9696969696969697,
-        "recall": 0.9014084507042254,
-        "f1-score": 0.9343065693430657,
-        "support": 71.0
+        "precision": 0.9605263157894737,
+        "recall": 0.948051948051948,
+        "f1-score": 0.954248366013072,
+        "support": 77.0
       },
       "Promo": {
-        "precision": 0.8545454545454545,
-        "recall": 0.9791666666666666,
-        "f1-score": 0.912621359223301,
-        "support": 48.0
+        "precision": 0.8947368421052632,
+        "recall": 0.9807692307692307,
+        "f1-score": 0.9357798165137615,
+        "support": 52.0
       },
-      "accuracy": 0.9396551724137931,
+      "accuracy": 0.9558232931726908,
       "macro avg": {
-        "precision": 0.9294021294021294,
-        "recall": 0.9424925907460495,
-        "f1-score": 0.9340950238078366,
-        "support": 232.0
+        "precision": 0.9460072595281307,
+        "recall": 0.9596070596070595,
+        "f1-score": 0.9520432924806959,
+        "support": 249.0
       },
       "weighted avg": {
-        "precision": 0.9430801491146318,
-        "recall": 0.9396551724137931,
-        "f1-score": 0.9400730552109192,
-        "support": 232.0
+        "precision": 0.9575015124016939,
+        "recall": 0.9558232931726908,
+        "f1-score": 0.9561039278375608,
+        "support": 249.0
       }
     },
     "SVM": {
       "Normal": {
-        "precision": 0.972972972972973,
-        "recall": 0.9557522123893806,
-        "f1-score": 0.9642857142857143,
-        "support": 113.0
+        "precision": 0.9829059829059829,
+        "recall": 0.9583333333333334,
+        "f1-score": 0.9704641350210971,
+        "support": 120.0
       },
       "Penipuan": {
-        "precision": 0.9696969696969697,
-        "recall": 0.9014084507042254,
-        "f1-score": 0.9343065693430657,
-        "support": 71.0
+        "precision": 0.961038961038961,
+        "recall": 0.961038961038961,
+        "f1-score": 0.961038961038961,
+        "support": 77.0
       },
       "Promo": {
-        "precision": 0.8545454545454545,
-        "recall": 0.9791666666666666,
-        "f1-score": 0.912621359223301,
-        "support": 48.0
+        "precision": 0.9090909090909091,
+        "recall": 0.9615384615384616,
+        "f1-score": 0.9345794392523364,
+        "support": 52.0
       },
-      "accuracy": 0.9439655172413793,
+      "accuracy": 0.9598393574297188,
       "macro avg": {
-        "precision": 0.9324051324051323,
-        "recall": 0.9454424432534242,
-        "f1-score": 0.937071214284027,
-        "support": 232.0
+        "precision": 0.9510119510119509,
+        "recall": 0.9603035853035853,
+        "f1-score": 0.9553608451041314,
+        "support": 249.0
       },
       "weighted avg": {
-        "precision": 0.9474681578129854,
-        "recall": 0.9439655172413793,
-        "f1-score": 0.9444218852601802,
-        "support": 232.0
+        "precision": 0.9607286956684548,
+        "recall": 0.9598393574297188,
+        "f1-score": 0.9600555302957958,
+        "support": 249.0
       }
     }
   },
   "cleaning_log": [
     {
       "tahap": "2.1 Hapus data kosong",
-      "sebelum": "1165",
+      "sebelum": "1247",
       "dibuang/diubah": "0",
-      "sesudah": "1165"
+      "sesudah": "1247"
     },
     {
       "tahap": "2.2 Hapus timestamp di awal pesan",
-      "sebelum": "1165",
+      "sebelum": "1247",
       "dibuang/diubah": "4 pesan diperbaiki",
-      "sesudah": "1165"
+      "sesudah": "1247"
     },
     {
       "tahap": "2.3 Rapikan spasi",
-      "sebelum": "1165",
+      "sebelum": "1247",
       "dibuang/diubah": "semua pesan",
-      "sesudah": "1165"
+      "sesudah": "1247"
     },
     {
       "tahap": "2.4 Hapus duplikat persis",
-      "sebelum": "1165",
+      "sebelum": "1247",
       "dibuang/diubah": "1",
-      "sesudah": "1164"
+      "sesudah": "1246"
     },
     {
       "tahap": "2.5\u20132.6 Hapus duplikat hampir sama / label bertentangan",
-      "sebelum": "1164",
+      "sebelum": "1246",
       "dibuang/diubah": "3",
-      "sesudah": "1161"
+      "sesudah": "1243"
     },
     {
       "tahap": "2.7 Hapus pesan < 3 kata",
-      "sebelum": "1161",
+      "sebelum": "1243",
       "dibuang/diubah": "2",
-      "sesudah": "1159"
+      "sesudah": "1241"
     },
     {
       "tahap": "2.8 Koreksi label (koreksi_label.csv)",
-      "sebelum": "1159",
-      "dibuang/diubah": "0 label dikoreksi",
-      "sesudah": "1159"
+      "sebelum": "1241",
+      "dibuang/diubah": "6 label dikoreksi",
+      "sesudah": "1241"
     }
   ],
   "tabel_data_baru": [
     {
       "Model": "Naive Bayes",
-      "Accuracy": 0.42857142857142855,
-      "Precision (macro)": 0.3333333333333333,
-      "Recall (macro)": 0.14285714285714285,
-      "F1 (macro)": 0.19999999999999998,
+      "Accuracy": 0.8571428571428571,
+      "Precision (macro)": 0.8888888888888888,
+      "Recall (macro)": 0.9090909090909092,
+      "F1 (macro)": 0.8807017543859649,
       "Precision Penipuan": 1.0,
-      "Recall Penipuan": 0.42857142857142855,
-      "F1 Penipuan": 0.6,
-      "Waktu prediksi (ms/pesan)": 0.2771786281040737
+      "Recall Penipuan": 0.7272727272727273,
+      "F1 Penipuan": 0.8421052631578947,
+      "Waktu prediksi (ms/pesan)": 0.75901122320266
     },
     {
       "Model": "Logistic Regression",
-      "Accuracy": 0.5714285714285714,
-      "Precision (macro)": 0.3333333333333333,
-      "Recall (macro)": 0.19047619047619047,
-      "F1 (macro)": 0.24242424242424243,
-      "Precision Penipuan": 1.0,
-      "Recall Penipuan": 0.5714285714285714,
-      "F1 Penipuan": 0.7272727272727273,
-      "Waktu prediksi (ms/pesan)": 0.2900191715785435
+      "Accuracy": 0.7619047619047619,
+      "Precision (macro)": 0.7555555555555555,
+      "Recall (macro)": 0.797979797979798,
+      "F1 (macro)": 0.7724867724867724,
+      "Precision Penipuan": 0.8,
+      "Recall Penipuan": 0.7272727272727273,
+      "F1 Penipuan": 0.7619047619047619,
+      "Waktu prediksi (ms/pesan)": 0.6077743711925688
     },
     {
       "Model": "SVM",
-      "Accuracy": 0.5714285714285714,
-      "Precision (macro)": 0.3333333333333333,
-      "Recall (macro)": 0.19047619047619047,
-      "F1 (macro)": 0.24242424242424243,
-      "Precision Penipuan": 1.0,
-      "Recall Penipuan": 0.5714285714285714,
-      "F1 Penipuan": 0.7272727272727273,
-      "Waktu prediksi (ms/pesan)": 0.4448890686035156
+      "Accuracy": 0.8571428571428571,
+      "Precision (macro)": 0.8714285714285714,
+      "Recall (macro)": 0.8838383838383838,
+      "F1 (macro)": 0.8754578754578755,
+      "Precision Penipuan": 0.9,
+      "Recall Penipuan": 0.8181818181818182,
+      "F1 Penipuan": 0.8571428571428571,
+      "Waktu prediksi (ms/pesan)": 0.6096590132940383
     }
   ],
-  "sebelum_sesudah": "{\"('Model', '')\":{\"0\":\"Naive Bayes\",\"1\":\"Logistic Regression\",\"2\":\"SVM\"},\"('Hanya data lama', 'Accuracy')\":{\"0\":0.9224137931,\"1\":0.9396551724,\"2\":0.9353448276},\"('Hanya data lama', 'F1 (macro)')\":{\"0\":0.9156867606,\"1\":0.9328783221,\"2\":0.9268704099},\"('Hanya data lama', 'Recall Penipuan')\":{\"0\":0.8450704225,\"1\":0.8873239437,\"2\":0.8732394366},\"('Data lama + baru', 'Accuracy')\":{\"0\":0.9310344828,\"1\":0.9396551724,\"2\":0.9439655172},\"('Data lama + baru', 'F1 (macro)')\":{\"0\":0.9248703235,\"1\":0.9340950238,\"2\":0.9370712143},\"('Data lama + baru', 'Recall Penipuan')\":{\"0\":0.8591549296,\"1\":0.9014084507,\"2\":0.9014084507}}"
+  "sebelum_sesudah": "{\"('Model', '')\":{\"0\":\"Naive Bayes\",\"1\":\"Logistic Regression\",\"2\":\"SVM\"},\"('Hanya data lama', 'Accuracy')\":{\"0\":0.9236947791,\"1\":0.9397590361,\"2\":0.9397590361},\"('Hanya data lama', 'F1 (macro)')\":{\"0\":0.9177747004,\"1\":0.9320065864,\"2\":0.9327424833},\"('Hanya data lama', 'Recall Penipuan')\":{\"0\":0.8441558442,\"1\":0.8831168831,\"2\":0.8831168831},\"('Data lama + baru', 'Accuracy')\":{\"0\":0.9518072289,\"1\":0.9558232932,\"2\":0.9598393574},\"('Data lama + baru', 'F1 (macro)')\":{\"0\":0.9488991205,\"1\":0.9520432925,\"2\":0.9553608451},\"('Data lama + baru', 'Recall Penipuan')\":{\"0\":0.9090909091,\"1\":0.9480519481,\"2\":0.961038961}}"
 }
