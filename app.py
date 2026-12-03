@@ -316,24 +316,6 @@ def halaman_cek_pesan():
                                                                 color=alt.value("gray"))
         st.altair_chart(chart + teks_bar, use_container_width=True)
 
-    banding = banding_3_model(teks)
-    if len(banding) > 1:
-        st.subheader("Perbandingan 3 model")
-        aktif = info["model"] if info else ""
-        tampil = banding.assign(Model=banding["Model"].map(lambda n: f"{n} ★" if n == aktif else n))
-        st.dataframe(
-            tampil.set_index("Model").style.format(
-                {"Keyakinan": "{:.0%}", **{f"P({k})": "{:.0%}" for k in ORDER}}
-            ).map(lambda v: f"color:{WARNA[v]};font-weight:bold" if v in WARNA else "", subset=["Prediksi"]),
-            use_container_width=True,
-        )
-        if banding["Prediksi"].nunique() == 1:
-            st.caption(f"Ketiga model sepakat: **{banding['Prediksi'].iloc[0]}**. "
-                       f"★ = model yang dipakai untuk hasil di atas dan kata pemicu.")
-        else:
-            st.caption("Ketiga model **tidak sepakat**: pesan ini termasuk kasus sulit, tetap berhati-hati. "
-                       "★ = model yang dipakai untuk hasil di atas dan kata pemicu.")
-
     st.subheader("Kata pemicu")
     st.markdown(
         '<div class="legenda">'
